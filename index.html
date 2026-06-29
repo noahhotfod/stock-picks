@@ -1,0 +1,371 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AlphaPulse AI - Tomorrow's Stock Predictions</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Inter,sans-serif;
+}
+
+body{
+background:#0b1020;
+color:white;
+}
+
+header{
+background:#10182d;
+padding:25px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:0;
+}
+
+.logo{
+font-size:34px;
+font-weight:800;
+color:#00ff99;
+}
+
+.updated{
+color:#a8b0c5;
+font-size:14px;
+}
+
+.hero{
+padding:70px 10%;
+text-align:center;
+}
+
+.hero h1{
+font-size:54px;
+margin-bottom:15px;
+}
+
+.hero p{
+font-size:20px;
+color:#bfc7db;
+}
+
+.container{
+width:90%;
+margin:auto;
+max-width:1300px;
+}
+
+.card{
+background:#161f36;
+padding:25px;
+border-radius:18px;
+margin-top:25px;
+box-shadow:0 0 25px rgba(0,255,153,.08);
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+th{
+text-align:left;
+padding:16px;
+background:#1f2b4b;
+}
+
+td{
+padding:16px;
+border-bottom:1px solid #273252;
+}
+
+.green{
+color:#00ff99;
+font-weight:bold;
+}
+
+.orange{
+color:#ffbe55;
+font-weight:bold;
+}
+
+.search{
+margin-top:35px;
+}
+
+input{
+width:100%;
+padding:18px;
+border-radius:12px;
+border:none;
+font-size:18px;
+}
+
+.result{
+margin-top:20px;
+font-size:18px;
+line-height:1.8;
+}
+
+button{
+margin-top:20px;
+padding:16px 28px;
+background:#00ff99;
+border:none;
+border-radius:10px;
+font-weight:bold;
+cursor:pointer;
+}
+
+footer{
+text-align:center;
+padding:40px;
+color:#8891a5;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+AlphaPulse AI
+</div>
+
+<div class="updated" id="updated">
+Last Updated: --
+</div>
+
+</header>
+
+<section class="hero">
+
+<h1>Tomorrow's Highest Rated Stock Opportunities</h1>
+
+<p>
+Probability-based rankings using catalyst analysis, news sentiment,
+earnings schedules, FDA events, momentum and historical reactions.
+</p>
+
+</section>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Tomorrow's Top 10 Candidates</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>#</th>
+<th>Ticker</th>
+<th>AI Score</th>
+<th>Confidence</th>
+<th>Main Catalyst</th>
+<th>Expected Move*</th>
+
+</tr>
+
+</thead>
+
+<tbody id="stocksTable">
+
+</tbody>
+
+</table>
+
+<p style="margin-top:20px;color:#9ea8bf;font-size:14px;">
+*Expected move is an estimate, not a guarantee.
+</p>
+
+</div>
+
+<div class="card search">
+
+<h2>Search Any Stock</h2>
+
+<input id="search" placeholder="Enter ticker (Example: NVDA)">
+
+<div class="result" id="result">
+
+Type a ticker above.
+
+</div>
+
+</div>
+
+</div>
+
+<footer>
+
+AlphaPulse AI Demo Dashboard
+
+</footer>
+
+<script>
+
+const stocks=[
+
+{
+ticker:"ABC",
+score:97,
+confidence:"81%",
+move:"+14% to +27%",
+catalyst:"FDA Decision Pending"
+},
+
+{
+ticker:"XYZ",
+score:95,
+confidence:"79%",
+move:"+8% to +18%",
+catalyst:"Major Earnings Tomorrow"
+},
+
+{
+ticker:"LMNO",
+score:93,
+confidence:"76%",
+move:"+10%",
+catalyst:"Government Contract"
+},
+
+{
+ticker:"TECH",
+score:92,
+confidence:"74%",
+move:"+7%",
+catalyst:"AI Product Launch"
+},
+
+{
+ticker:"BIOX",
+score:90,
+confidence:"72%",
+move:"+22%",
+catalyst:"Clinical Trial Data"
+},
+
+{
+ticker:"MEDI",
+score:88,
+confidence:"70%",
+move:"+11%",
+catalyst:"FDA Panel Meeting"
+},
+
+{
+ticker:"ENER",
+score:87,
+confidence:"69%",
+move:"+9%",
+catalyst:"Sector Momentum"
+},
+
+{
+ticker:"DATA",
+score:86,
+confidence:"68%",
+move:"+8%",
+catalyst:"Large Customer Win"
+},
+
+{
+ticker:"ROBO",
+score:84,
+confidence:"66%",
+move:"+7%",
+catalyst:"Analyst Upgrade"
+},
+
+{
+ticker:"GENE",
+score:83,
+confidence:"65%",
+move:"+15%",
+catalyst:"Positive Trial Update"
+}
+
+];
+
+const tbody=document.getElementById("stocksTable");
+
+stocks.forEach((s,i)=>{
+
+tbody.innerHTML+=`
+<tr>
+<td>${i+1}</td>
+<td><b>${s.ticker}</b></td>
+<td class="green">${s.score}</td>
+<td>${s.confidence}</td>
+<td>${s.catalyst}</td>
+<td class="orange">${s.move}</td>
+</tr>
+`;
+
+});
+
+document.getElementById("updated").innerHTML=
+"Last Updated: "+new Date().toLocaleString();
+
+setInterval(function(){
+
+document.getElementById("updated").innerHTML=
+"Last Updated: "+new Date().toLocaleString();
+
+},3600000);
+
+document.getElementById("search").addEventListener("keyup",function(){
+
+let t=this.value.toUpperCase();
+
+let stock=stocks.find(x=>x.ticker===t);
+
+if(stock){
+
+document.getElementById("result").innerHTML=`
+
+<h3>${stock.ticker}</h3>
+
+AI Score: <span class='green'>${stock.score}/100</span><br>
+
+Confidence: ${stock.confidence}<br>
+
+Catalyst: ${stock.catalyst}<br>
+
+Expected Move: <span class='orange'>${stock.move}</span>
+
+`;
+
+}else{
+
+document.getElementById("result").innerHTML=
+"No stock found in the current demo list.";
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
+```
